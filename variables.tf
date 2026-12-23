@@ -25,10 +25,10 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.application_known_clients : (
-        can(regex("^(/[^/]+/[^/]+)+$", v.application_id))
+        can(regex("^/?applications/[^/]+/?$", v.application_id))
       )
     ])
-    error_message = "must be a valid Azure resource ID"
+    error_message = "must be an ID of the form /applications/{applicationId}"
   }
   validation {
     condition = alltrue([
